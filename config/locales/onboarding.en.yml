@@ -1,0 +1,23 @@
+en:
+  onboarding:
+    title: "Getting started"
+    progress: "%{percent}% complete"
+    next: "Continue"
+    back: "Back"
+    later: "Finish later"
+    later_hint: "Open this link on any device to continue. Anyone who has it can see your answers:"
+    later_signed_in: "Open this link on any device, and sign in, to continue:"
+    choose: "Choose one"
+    done: "All done"
+    done_hint: "We have everything we need."
+    expired: "This link does not work"
+    expired_hint: "It expired or is incomplete."
+    restart: "Go to the form"
+    errors:
+      required: "is required"
+      too_long: "is too long"
+      invalid_email: "is not an email address"
+      not_an_integer: "must be a whole number"
+      out_of_range: "is out of range"
+      not_a_boolean: "must be yes or no"
+      not_in_list: "is not one of the options"

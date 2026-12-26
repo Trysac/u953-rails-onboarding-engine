@@ -2,11 +2,11 @@
 
 ## Objective
 
-Multi-step onboarding flow engine with a declarative step DSL, conditional branches, progress percentages, versioned migrations and HMAC-signed resume tokens
+Mountable Rails engine for multi-step onboarding: declarative steps, conditional branches, progress saved in the database, versioned migrations and signed links to continue later
 
 ## Scope
 
-- In scope: the public API documented in [README.md](../README.md), documented and tested.
+- In scope: the public API documented in [README.md](../README.md), documented and tested. Since 2026-12-26, the Rails engine too.
 - Out of scope: anything that needs dependencies or I/O without an accepted ADR.
 
 ## Timeline

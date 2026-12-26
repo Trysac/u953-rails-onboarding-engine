@@ -1,7 +1,7 @@
 # rails-onboarding-engine
 
-> Multi-step onboarding flow engine with a declarative step DSL, conditional branches, progress percentages, versioned migrations and HMAC-signed resume tokens Gem `u953-rails-onboarding-engine`, module `Trysac::RailsOnboardingEngine`, MIT licensed, Ruby >= 4.0,
-> standard library only.
+> Mountable Rails engine for multi-step onboarding: declarative steps, conditional branches, progress saved in the database, versioned migrations and signed links to continue later. Gem `u953-rails-onboarding-engine`, module `Trysac::RailsOnboardingEngine`, MIT licensed, Ruby >= 4.0,
+> Rails 8.1 or later.
 
 ## Docs
 

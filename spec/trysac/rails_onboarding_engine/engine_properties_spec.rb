@@ -2,24 +2,7 @@
 
 require "spec_helper"
 
-RSpec.describe Trysac::RailsOnboardingEngine::Text do
-  describe ".normalize properties" do
-    let(:rng) { Random.new(42) }
-    let(:alphabet) { ("a".."z").to_a + ("A".."Z").to_a + ("0".."9").to_a + [" ", "\t"] }
-
-    it "is idempotent and has no surrounding whitespace across generated non-blank inputs" do
-      100.times do
-        core = Array.new(rng.rand(1..24)) { alphabet.sample(random: rng) }.join
-        input = " #{core}x "
-        once = described_class.normalize(input)
-
-        expect(described_class.normalize(once)).to eq(once)
-        expect(once).to eq(once.strip)
-        expect(once).not_to match(/[A-Z]/)
-      end
-    end
-  end
-
+RSpec.describe Trysac::RailsOnboardingEngine::Engine do
   describe "TokenCodec and Progress invariants" do
     let(:rng) { Random.new(1337) }
     let(:secret) { "a" * 32 }
@@ -32,8 +15,8 @@ RSpec.describe Trysac::RailsOnboardingEngine::Text do
     end
 
     let(:engine) do
-      Trysac::RailsOnboardingEngine::Engine.new(flow: flow, store: Trysac::RailsOnboardingEngine::MemoryStore.new,
-                                                clock: clock, secret: secret)
+      described_class.new(flow: flow, store: Trysac::RailsOnboardingEngine::MemoryStore.new,
+                          clock: clock, secret: secret)
     end
 
     def mutate_one_character(token)

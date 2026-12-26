@@ -2,8 +2,6 @@
 
 require_relative "rails_onboarding_engine/version"
 require_relative "rails_onboarding_engine/error"
-require_relative "rails_onboarding_engine/blank_input_error"
-require_relative "rails_onboarding_engine/text"
 require_relative "rails_onboarding_engine/clock"
 require_relative "rails_onboarding_engine/frozen_clock"
 require_relative "rails_onboarding_engine/field"
@@ -18,6 +16,7 @@ require_relative "rails_onboarding_engine/navigator"
 require_relative "rails_onboarding_engine/migrator"
 require_relative "rails_onboarding_engine/engine"
 require_relative "rails_onboarding_engine/cli"
+require_relative "rails_onboarding_engine/web" if defined?(Rails::Engine)
 
 # The namespace of the Trysac factory Ruby libraries.
 module Trysac

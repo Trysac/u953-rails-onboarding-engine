@@ -10,10 +10,10 @@ SimpleCov.root(Dir.pwd)
 SimpleCov.coverage_dir(ENV.fetch("FABRICA_COVERAGE_DIR", "coverage"))
 SimpleCov.formatter = SimpleCov::Formatter::SimpleFormatter
 SimpleCov.print_error_status = false
-# `# :nocov:` must not hide code from the threshold: the marker is replaced by one no file contains.
-SimpleCov.nocov_token("fabrica-nocov-is-not-honoured")
+# The markers that hide code from the threshold are not allowed in lib/.
+hidden = Dir.glob("lib/**/*.rb").select { |file| File.read(file).match?(/#\s*(:nocov:|simplecov:disable)/) }
+abort "coverage: these files hide code from the threshold: #{hidden.join(", ")}" unless hidden.empty?
 SimpleCov.start do
   enable_coverage :line
-  track_files "lib/**/*.rb"
-  add_filter %r{\A/(?!lib/)}
+  cover "lib/**/*.rb"
 end

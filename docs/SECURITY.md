@@ -16,3 +16,9 @@
    - `Engine#submit` rejects parameter hashes with more than 64 keys or string values exceeding 10,000 characters (`:payload_too_large`).
    - `MemoryStore` caps capacity at `max_entries` (default 10,000) and raises `:store_full` on overflow.
    - `JsonFileStore` restricts progress IDs to `/\A[a-zA-Z0-9_-]{1,128}\z/` to prevent path traversal.
+
+4. **Web pages (`Web`)**:
+   - Forms carry Rails' CSRF token. Pages are not cached and send no referrer, because the link to continue is in them.
+   - `answers`, `token` and the `onboarding_state` column are filtered from the logs, SQL included.
+   - A link opens the progress of a signed-in user only for that user. For a visitor who has not signed in, whoever has the link sees the answers until it expires, and the page says so.
+   - Someone can send their own link to a victim, who would then type data into a progress that the sender can read. If that matters, ask people to sign in first with `subject`.

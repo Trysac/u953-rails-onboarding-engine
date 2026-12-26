@@ -35,3 +35,11 @@ ruby scripts/check.rb    # every gate, as CI and the factory run it
 Specs live in `spec/`, mirroring `lib/` (`spec/trysac/rails_onboarding_engine/*_spec.rb`), and start with
 `require "spec_helper"`. Fixtures and golden files go in `spec/fixtures/` (read them with
 `File.join(__dir__, "fixtures", ...)` relative to the spec).
+
+`web_spec.rb` requests the pages of a Rails application with SQLite in memory (`spec/support/host_app.rb`).
+
+## Run by hand
+
+On 2026-12-26, in a new Rails 8.1.4.1 application with PostgreSQL 17.12, eight threads opened the flow of the same 200
+users and submitted the same steps at once: 200 rows, each step accepted 200 times and refused 1,400, and 200 calls to
+`on_complete`, one per user. The pages were then requested with `curl` from the application in production mode.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Trysac::RailsOnboardingEngine` is a framework-free domain engine designed to be mounted by a web layer (such as a Rails Engine) while keeping all flow logic, validations, migrations, and cryptographic token handling pure and dependency-free.
+`Trysac::RailsOnboardingEngine` has a core that knows nothing about Rails (flow logic, validations, migrations and tokens) and a Rails engine, `Web`, that serves it.
 
 ## Components
 
@@ -28,3 +28,9 @@
 5. **`TokenCodec`**:
    - Encodes `{"f": flow_name, "p": progress_id, "v": version, "e": expiry_epoch}` as unpadded base64url followed by `.` and the unpadded base64url HMAC-SHA256 digest.
    - Verifies signatures with `OpenSSL.fixed_length_secure_compare` prior to JSON parsing.
+
+6. **`Web`, `Wizard`, `RecordStore` and `StepsController`**:
+   - `Web` is the `Rails::Engine`. It loads only when Rails is present, and signs the tokens with a key derived from `secret_key_base`.
+   - The wizard has one address: `GET` shows the step the server expects and `POST` answers it, so an old tab cannot skip or repeat a step.
+   - `RecordStore#locked` holds the row during a submission, outside the query cache of the request.
+   - A unique index on flow and subject settles two first visits at the same time.

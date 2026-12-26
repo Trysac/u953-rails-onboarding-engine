@@ -1,0 +1,32 @@
+<% label = t("#{scope}.label", default: field.name.to_s.humanize) %>
+<% error_id = "answers_#{field.name}_error" %>
+<% options = errors.any? ? { aria: { invalid: true, describedby: error_id } } : {} %>
+<% options[:required] = true if field.required %>
+<div class="field">
+  <% case field.type %>
+  <% when :boolean %>
+    <fieldset <%= tag.attributes(aria: options[:aria]) if options[:aria] %>>
+      <legend><%= label %></legend>
+      <% [true, false].each do |answer| %>
+        <%= form.radio_button field.name, answer, checked: value.to_s == answer.to_s %>
+        <%= form.label field.name, t("#{scope}.#{answer ? "yes" : "no"}", default: answer ? "Yes" : "No"), value: answer %>
+      <% end %>
+    </fieldset>
+  <% when :enum %>
+    <%= form.label field.name, label %>
+    <%= form.select field.name, field.allowed_values.map { |option| [t("#{scope}.#{option}", default: option.humanize), option] },
+                    { selected: value, include_blank: t("onboarding.choose") }, options %>
+  <% when :integer %>
+    <%= form.label field.name, label %>
+    <%= form.number_field field.name, value: value, min: field.min, max: field.max, **options %>
+  <% when :email %>
+    <%= form.label field.name, label %>
+    <%= form.email_field field.name, value: value, maxlength: field.class::MAX_EMAIL_LENGTH, autocomplete: "email", **options %>
+  <% else %>
+    <%= form.label field.name, label %>
+    <%= form.text_field field.name, value: value, maxlength: field.class::MAX_STRING_LENGTH, **options %>
+  <% end %>
+  <% if errors.any? %>
+    <p class="error" id="<%= error_id %>"><%= label %> <%= errors.map { |code| t("onboarding.errors.#{code}") }.to_sentence %></p>
+  <% end %>
+</div>

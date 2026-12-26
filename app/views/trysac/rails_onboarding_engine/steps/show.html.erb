@@ -1,0 +1,20 @@
+<%# Titles, labels and options come from the locale: onboarding.<flow>.<step>.title, .<field>.label, .<field>.<option> %>
+<% scope = "onboarding.#{@progress.flow_name}.#{@step.name}" %>
+<h1><%= t("#{scope}.title", default: @step.name.to_s.humanize) %></h1>
+<progress value="<%= @progress.percent %>" max="100" aria-label="<%= t("onboarding.progress", percent: @progress.percent) %>"></progress>
+<%= form_with url: submit_path, scope: :answers, html: { novalidate: true } do |form| %>
+  <%= hidden_field_tag :step, @step.name, id: nil %>
+  <% @step.fields.each_value do |field| %>
+    <%= render "field", form: form, field: field, value: @answers[field.name], errors: @errors.fetch(field.name, []),
+                        scope: "#{scope}.#{field.name}" %>
+  <% end %>
+  <%= form.submit t("onboarding.next"), name: nil %>
+<% end %>
+<% if @progress.completed_steps.any? %>
+  <%= button_to t("onboarding.back"), back_path %>
+<% end %>
+<details>
+  <summary><%= t("onboarding.later") %></summary>
+  <p><%= t(anonymous?(@progress) ? "onboarding.later_hint" : "onboarding.later_signed_in") %></p>
+  <p><%= link_to resume_link(@progress), resume_link(@progress), rel: "noreferrer" %></p>
+</details>
