@@ -12,7 +12,7 @@
 | Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over `Gemfile.lock`. |
 | bundler-audit | The Ruby Advisory Database for every locked gem. |
 | gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| GitHub Actions | Thin CI wrapper over the local gates. |
 
 ## Discarded
 
